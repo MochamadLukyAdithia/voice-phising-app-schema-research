@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skema Riset Voice Phishing Detection System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(to bottom right, #f8fafc, #dbeafe);
+            min-height: 100vh;
+            padding: 24px;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .icon-container {
+            background: #ef4444;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .icon-container svg {
+            width: 32px;
+            height: 32px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-top: 8px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .phase-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .phase-header {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .phase-header:hover {
+            background: #f9fafb;
+        }
+
+        .phase-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .phase-icon {
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .phase-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .phase-title h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .phase-duration {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .chevron {
+            width: 24px;
+            height: 24px;
+            color: #9ca3af;
+            transition: transform 0.3s;
+        }
+
+        .chevron.expanded {
+            transform: rotate(180deg);
+        }
+
+        .phase-content {
+            display: none;
+            padding: 0 24px 24px;
+        }
+
+        .phase-content.expanded {
+            display: block;
+        }
+
+        .phase-item {
+            border-left: 4px solid #e5e7eb;
+            padding-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        .phase-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #374151;
+        }
+
+        .phase-item ul {
+            list-style: none;
+        }
+
+        .phase-item li {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 8px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .bullet {
+            color: #3b82f6;
+            flex-shrink: 0;
+        }
+
+        .considerations {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .considerations h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .considerations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .consideration-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .consideration-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .consideration-header svg {
+            width: 24px;
+            height: 24px;
+            color: #2563eb;
+        }
+
+        .consideration-header h3 {
+            font-weight: 700;
+        }
+
+        .consideration-card ul {
+            list-style: none;
+        }
+
+        .consideration-card li {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .deliverables {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 32px;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .deliverables h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .deliverable-item {
+            display: flex;
+            gap: 12px;
+            background: rgba(255,255,255,0.1);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .deliverable-item span:first-child {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .notes {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .notes-header {
+            display: flex;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .notes-header svg {
+            width: 24px;
+            height: 24px;
+            color: #d97706;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .notes h3 {
+            color: #78350f;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .notes ul {
+            list-style: none;
+        }
+
+        .notes li {
+            color: #92400e;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .bg-blue { background: #3b82f6; }
+        .bg-purple { background: #a855f7; }
+        .bg-green { background: #10b981; }
+        .bg-orange { background: #f97316; }
+        .bg-red { background: #ef4444; }
+        .bg-yellow { background: #eab308; }
+
+        @media (max-width: 768px) {
+            .considerations-grid,
+            .deliverables-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="icon-container">
+                    <i data-lucide="shield"></i>
+                </div>
+                <div>
+                    <h1>Skema Riset: Voice Phishing Detection System</h1>
+                    <p class="subtitle">
+                        Sistem Deteksi & Peringatan Otomatis Penipuan Telepon dengan Pendekatan Privacy-First
+                    </p>
+                </div>
+            </div>
+            <div class="badges">
+                <span class="badge badge-blue">Total Durasi: 6 Bulan</span>
+                <span class="badge badge-green">Output: Aplikasi + Publikasi Ilmiah</span>
+            </div>
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="phase-card">
+            <div class="phase-header" onclick="togglePhase('phase1')">
+                <div class="phase-header-left">
+                    <div class="phase-icon bg-blue">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div class="phase-title">
+                        <h2>1. ANALISIS MASALAH & STUDI LITERATUR</h2>
+                        <p class="phase-duration">Durasi: 3-4 minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" id="chevron-phase1"></i>
+            </div>
+            <div class="phase-content" id="content-phase1">
+                <div class="phase-item">
+                    <h3>Identifikasi Pola Voice Phishing</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Riset modus operandi penipuan telepon di Indonesia (vishing banking, paket delivery scam, instansi pemerintah palsu)</span></li>
+                        <li><span class="bullet">•</span><span>Analisis karakteristik suara pelaku (intonasi mendesak, script tertentu, background noise)</span></li>
+                        <li><span class="bullet">•</span><span>Kumpulkan data statistik kasus voice phishing dari OJK, Kominfo, kepolisian</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Studi Teknologi Existing</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Review aplikasi anti-fraud yang sudah ada (Truecaller, GetContact, dll)</span></li>
+                        <li><span class="bullet">•</span><span>Studi AI/ML untuk speech recognition dan fraud detection</span></li>
+                        <li><span class="bullet">•</span><span>Analisis regulasi privasi (UU PDP Indonesia, GDPR compliance)</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Gap Analysis</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Identifikasi kelemahan solusi yang ada</span></li>
+                        <li><span class="bullet">•</span><span>Tentukan unique value proposition riset Anda</span></li>
+                        <li><span class="bullet">•</span><span>Rumuskan research questions dan hipotesis</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase-card">
+            <div class="phase-header" onclick="togglePhase('phase2')">
+                <div class="phase-header-left">
+                    <div class="phase-icon bg-purple">
+                        <i data-lucide="brain"></i>
+                    </div>
+                    <div class="phase-title">
+                        <h2>2. DESAIN SISTEM & PENGUMPULAN DATA</h2>
+                        <p class="phase-duration">Durasi: 6-8 minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" id="chevron-phase2"></i>
+            </div>
+            <div class="phase-content" id="content-phase2">
+                <div class="phase-item">
+                    <h3>Arsitektur Sistem (Simplified)</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Real-time Audio Processing: Analisis percakapan secara live</span></li>
+                        <li><span class="bullet">•</span><span>Keyword Detection: Deteksi kata mencurigakan (PIN, password, transfer)</span></li>
+                        <li><span class="bullet">•</span><span>Risk Scoring: Skor risiko 0-100 per panggilan</span></li>
+                        <li><span class="bullet">•</span><span>Alert Mechanism: Notifikasi otomatis saat deteksi ancaman</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Dataset Development</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Kumpulkan 200-300 rekaman voice phishing (simulasi dengan aktor)</span></li>
+                        <li><span class="bullet">•</span><span>200-300 sampel panggilan legitimate untuk comparison</span></li>
+                        <li><span class="bullet">•</span><span>Label data: legitimate/fraud/suspicious</span></li>
+                        <li><span class="bullet">•</span><span>Extract keywords & acoustic features (speech rate, pitch)</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Privacy-by-Design Framework</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Proses audio di device (edge computing), tidak upload ke server</span></li>
+                        <li><span class="bullet">•</span><span>User control penuh: opt-in/opt-out, data deletion</span></li>
+                        <li><span class="bullet">•</span><span>Simpan metadata saja, bukan rekaman suara</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase-card">
+            <div class="phase-header" onclick="togglePhase('phase3')">
+                <div class="phase-header-left">
+                    <div class="phase-icon bg-green">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <div class="phase-title">
+                        <h2>3. PENGEMBANGAN MODEL AI</h2>
+                        <p class="phase-duration">Durasi: 6-8 minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" id="chevron-phase3"></i>
+            </div>
+            <div class="phase-content" id="content-phase3">
+                <div class="phase-item">
+                    <h3>Model Training</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Fokus pada supervised learning: Random Forest atau SVM untuk klasifikasi</span></li>
+                        <li><span class="bullet">•</span><span>Kombinasi keyword detection + tone analysis</span></li>
+                        <li><span class="bullet">•</span><span>Cross-validation dengan k-fold (k=5)</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Evaluation Metrics</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Target: Recall >90% (catch fraud), Precision >80%</span></li>
+                        <li><span class="bullet">•</span><span>Minimize false positives agar user tidak terganggu</span></li>
+                        <li><span class="bullet">•</span><span>Response time: <3 detik untuk real-time alert</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Model Optimization</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Hyperparameter tuning untuk improve accuracy</span></li>
+                        <li><span class="bullet">•</span><span>Feature engineering berdasarkan hasil testing</span></li>
+                        <li><span class="bullet">•</span><span>Model compression untuk deployment di mobile</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="phase-card">
+            <div class="phase-header" onclick="togglePhase('phase4')">
+                <div class="phase-header-left">
+                    <div class="phase-icon bg-orange">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <div class="phase-title">
+                        <h2>4. PENGEMBANGAN PROTOTYPE</h2>
+                        <p class="phase-duration">Durasi: 6-8 minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" id="chevron-phase4"></i>
+            </div>
+            <div class="phase-content" id="content-phase4">
+                <div class="phase-item">
+                    <h3>Platform Development (MVP)</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Mobile app Android dengan React Native atau Flutter</span></li>
+                        <li><span class="bullet">•</span><span>Real-time call monitoring dengan background service</span></li>
+                        <li><span class="bullet">•</span><span>Simple dashboard untuk history & statistik</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Fitur Utama (Simplified)</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Live Risk Indicator: visual warning (hijau/kuning/merah)</span></li>
+                        <li><span class="bullet">•</span><span>Pop-up Alert: "PERINGATAN: Potensi Penipuan" dengan alasan</span></li>
+                        <li><span class="bullet">•</span><span>Quick Actions: block number, report fraud, end call</span></li>
+                        <li><span class="bullet">•</span><span>Post-call Report: summary analisis + tips</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Privacy Compliance</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Clear privacy policy & explicit consent mechanism</span></li>
+                        <li><span class="bullet">•</span><span>Data retention policy (auto-delete after 30 hari)</span></li>
+                        <li><span class="bullet">•</span><span>Comply dengan UU PDP No. 27 Tahun 2022</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="phase-card">
+            <div class="phase-header" onclick="togglePhase('phase5')">
+                <div class="phase-header-left">
+                    <div class="phase-icon bg-red">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div class="phase-title">
+                        <h2>5. TESTING & VALIDASI</h2>
+                        <p class="phase-duration">Durasi: 3-4 minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" id="chevron-phase5"></i>
+            </div>
+            <div class="phase-content" id="content-phase5">
+                <div class="phase-item">
+                    <h3>Pilot Testing</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Beta testing dengan 20-30 users (diverse demographics)</span></li>
+                        <li><span class="bullet">•</span><span>Test dengan simulated fraud calls (controlled environment)</span></li>
+                        <li><span class="bullet">•</span><span>Collect feedback: usability, accuracy, false alarm rate</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>System Validation</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Measure performance: accuracy, precision, recall, F1-score</span></li>
+                        <li><span class="bullet">•</span><span>Monitor resource usage: battery, CPU, response time</span></li>
+                        <li><span class="bullet">•</span><span>Security & privacy audit</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Iterasi & Improvement</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Fix critical bugs berdasarkan user feedback</span></li>
+                        <li><span class="bullet">•</span><span>Fine-tune model dengan data dari pilot testing</span></li>
+                        <li><span class="bullet">•</span><span>Optimize UI/UX untuk better user experience</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 6 -->
+        <div class="phase-card">
+            <div class="phase-header" onclick="togglePhase('phase6')">
+                <div class="phase-header-left">
+                    <div class="phase-icon bg-yellow">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <div class="phase-title">
+                        <h2>6. EVALUASI & PUBLIKASI</h2>
+                        <p class="phase-duration">Durasi: 3-4 minggu</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" id="chevron-phase6"></i>
+            </div>
+            <div class="phase-content" id="content-phase6">
+                <div class="phase-item">
+                    <h3>Analisis Hasil Akhir</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Statistik performance: accuracy, user satisfaction</span></li>
+                        <li><span class="bullet">•</span><span>Comparative analysis dengan baseline methods</span></li>
+                        <li><span class="bullet">•</span><span>Impact assessment: fraud calls detection rate</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Dokumentasi</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Technical documentation lengkap</span></li>
+                        <li><span class="bullet">•</span><span>User manual & tutorial</span></li>
+                        <li><span class="bullet">•</span><span>Research paper untuk publikasi conference/journal</span></li>
+                    </ul>
+                </div>
+                <div class="phase-item">
+                    <h3>Diseminasi</h3>
+                    <ul>
+                        <li><span class="bullet">•</span><span>Submit ke konferensi atau jurnal terakreditasi</span></li>
+                        <li><span class="bullet">•</span><span>Demo ke stakeholders: bank, telco, law enforcement</span></li>
+                        <li><span class="bullet">•</span><span>Presentation & knowledge sharing</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Considerations -->
+        <div class="considerations">
+            <h2>Pertimbangan Kunci</h2>
+            <div class="considerations-grid">
+                <div class="consideration-card">
+                    <div class="consideration-header">
+                        <i data-lucide="lock"></i>
+                        <h3>Privasi & Keamanan</h3>
+                    </div>
+                    <ul>
+                        <li><span>▪</span><span>Tidak rekam percakapan, hanya analisis real-time</span></li>
+                        <li><span>▪</span><span>Enkripsi semua data tersimpan</span></li>
+                        <li><span>▪</span><span>User consent yang jelas dan transparent</span></li>
+                        <li><span>▪</span><span>Comply dengan UU PDP No. 27 Tahun 2022</span></li>
+                    </ul>
+                </div>
+                <div class="consideration-card">
+                    <div class="consideration-header">
+                        <i data-lucide="alert-triangle"></i>
+                        <h3>Teknis Challenges</h3>
+                    </div>
+                    <ul>
+                        <li><span>▪</span><span>Balance akurasi vs false positives</span></li>
+                        <li><span>▪</span><span>Latency: deteksi <3 detik untuk efektif</span></li>
+                        <li><span>▪</span><span>Resource efficient: tidak drain baterai</span></li>
+                        <li><span>▪</span><span>Adaptability terhadap evolving scam tactics</span></li>
+                    </ul>
+                </div>
+                <div class="consideration-card">
+                    <div class="consideration-header">
+                        <i data-lucide="shield"></i>
+                        <h3>Scope Realistic (6 Bulan)</h3>
+                    </div>
+                    <ul>
+                        <li><span>▪</span><span>Fokus pada proof-of-concept/MVP</span></li>
+                        <li><span>▪</span><span>Dataset terbatas tapi berkualitas</span></li>
+                        <li><span>▪</span><span>Satu platform (Android only untuk MVP)</span></li>
+                        <li><span>▪</span><span>Fitur core saja, no advanced features</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="deliverables">
+            <h2>Expected Deliverables (6 Bulan)</h2>
+            <div class="deliverables-grid">
+                <div class="deliverable-item">
+                    <span>✓</span>
+                    <span>Prototype aplikasi mobile (Android MVP)</span>
+                </div>
+                <div class="deliverable-item">
+                    <span>✓</span>
+                    <span>AI model dengan accuracy >85% (target realistic)</span>
+                </div>
+                <div class="deliverable-item">
+                    <span>✓</span>
+                    <span>Privacy-compliant system architecture</span>
+                </div>
+                <div class="deliverable-item">
+                    <span>✓</span>
+                    <span>Dataset voice phishing (400-600 samples)</span>
+                </div>
+                <div class="deliverable-item">
+                    <span>✓</span>
+                    <span>Research paper draft untuk publikasi</span>
+                </div>
+                <div class="deliverable-item">
+                    <span>✓</span>
+                    <span>Technical documentation & user manual</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="notes">
+            <div class="notes-header">
+                <i data-lucide="alert-triangle"></i>
+                <div>
+                    <h3>Catatan Penting untuk Timeline 6 Bulan</h3>
+                    <ul>
+                        <li>• Fokus pada MVP (Minimum Viable Product) - fitur core saja</li>
+                        <li>• Dataset lebih kecil tapi berkualitas (400-600 samples cukup untuk proof-of-concept)</li>
+                        <li>• Satu platform saja (Android) untuk accelerate development</li>
+                        <li>• Prioritaskan privacy compliance sejak awal - ini USP Anda</li>
+                        <li>• Parallel work: development & testing bisa overlap untuk save time</li>
+                        <li>• Target accuracy 85-90% (realistic untuk 6 bulan)</li>
+                        <li>• Document everything untuk publikasi & future development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Toggle phase content
+        function togglePhase(phaseId) {
+            const content = document.getElementById('content-' + phaseId);
+            const chevron = document.getElementById('chevron-' + phaseId);
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                chevron.classList.remove('expanded');
+            } else {
+                content.classList.add('expanded');
+                chevron.classList.add('expanded');
+            }
+        }
+    </script>
+</body>
+</html>
